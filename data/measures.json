@@ -1,0 +1,242 @@
+{
+  "KOR": {
+    "ja": [
+      "1996年: 出生抑制政策を撤廃",
+      "2006年: 新しい人口政策を導入し、育児支援予算を拡大",
+      "2023年: 少子高齢社会委員会を通じて大規模な財政投入を実施"
+    ],
+    "en": [
+      "1996: Birth control policy was abolished",
+      "2006: New population policy launched with expanded childcare budget",
+      "2023: Large-scale fiscal package announced through the low fertility and ageing committee"
+    ]
+  },
+  "JPN": {
+    "ja": [
+      "1994年: エンゼルプランを開始し、保育基盤整備を推進",
+      "2019年: 幼児教育・保育の無償化を段階的に実施",
+      "2023年: こども未来戦略で児童手当拡充と支援強化を表明"
+    ],
+    "en": [
+      "1994: Angel Plan initiated to expand childcare infrastructure",
+      "2019: Free early childhood education and care was rolled out",
+      "2023: Child and family support expansion announced under the Children’s Future Strategy"
+    ]
+  },
+  "ITA": {
+    "ja": [
+      "2015年: 出生支援ボーナス制度を導入",
+      "2021年: 単一児童手当制度を創設し家族給付を一本化",
+      "2023年: 保育・就労両立支援の追加策を実施"
+    ],
+    "en": [
+      "2015: Baby bonus introduced",
+      "2021: Universal single allowance for children implemented",
+      "2023: Additional work-family and childcare support measures adopted"
+    ]
+  },
+  "ESP": {
+    "ja": [
+      "2007年: 出産一時金制度を導入（後年終了）",
+      "2021年: 育児関連休暇制度の男女平等化を推進",
+      "2023年: 家族支援給付と幼児ケア政策を拡充"
+    ],
+    "en": [
+      "2007: Childbirth grant introduced (later discontinued)",
+      "2021: Equal parental leave framework strengthened",
+      "2023: Family allowances and early childcare support expanded"
+    ]
+  },
+  "DEU": {
+    "ja": [
+      "2007年: 所得連動型の育児手当（Elterngeld）を導入",
+      "2013年: 1歳以上の保育利用権を法制化",
+      "2015年: ElterngeldPlusで就労併用型育児支援を強化"
+    ],
+    "en": [
+      "2007: Earnings-related parental allowance (Elterngeld) introduced",
+      "2013: Legal right to childcare for children aged one and above enacted",
+      "2015: ElterngeldPlus expanded flexible support for working parents"
+    ]
+  },
+  "FRA": {
+    "ja": [
+      "長期的に家族手当制度を維持し出生支援を継続",
+      "2015年以降: 保育サービスと育児休業制度を段階的に調整",
+      "近年: 仕事と家庭の両立を重視した政策を強化"
+    ],
+    "en": [
+      "Long-standing family allowance system maintained",
+      "Since 2015: Childcare services and leave schemes have been adjusted",
+      "Recent years: Work-family balance policies have been reinforced"
+    ]
+  },
+  "USA": {
+    "ja": [
+      "連邦レベルで税額控除（Child Tax Credit）を継続運用",
+      "2021年: 一時的に税額控除を拡充し給付性を強化",
+      "州政府主導で保育支援・有給休暇制度の導入が拡大"
+    ],
+    "en": [
+      "Federal Child Tax Credit has remained a key family policy tool",
+      "2021: Temporary expansion of child tax credits increased support",
+      "State-level childcare and paid leave programs have expanded"
+    ]
+  },
+  "CAN": {
+    "ja": [
+      "2016年: Canada Child Benefitを導入",
+      "2021年以降: 低額保育（10ドル保育）計画を段階導入",
+      "連邦・州連携で家庭向け現金給付を強化"
+    ],
+    "en": [
+      "2016: Canada Child Benefit introduced",
+      "Since 2021: CAD 10-a-day childcare plan rolled out progressively",
+      "Federal-provincial cooperation expanded direct family benefits"
+    ]
+  },
+  "GBR": {
+    "ja": [
+      "税控除・ユニバーサルクレジットを通じた家族支援を継続",
+      "無料保育時間制度を拡充",
+      "近年: 育児コスト軽減と就労支援を重点化"
+    ],
+    "en": [
+      "Family support maintained through tax credits and Universal Credit",
+      "Free childcare hours have been expanded",
+      "Recent policy focus has shifted to reducing childcare costs and supporting work participation"
+    ]
+  },
+  "RUS": {
+    "ja": [
+      "2007年: 母親資本（Maternity Capital）制度を開始",
+      "2018年以降: 初子を含む支援対象を段階拡大",
+      "住宅取得や教育費への給付活用を推進"
+    ],
+    "en": [
+      "2007: Maternity Capital program launched",
+      "Since 2018: Eligibility expanded, including support for first children",
+      "Benefit use for housing and education has been promoted"
+    ]
+  },
+  "CHN": {
+    "ja": [
+      "2016年: 一人っ子政策を終了し二人っ子政策へ移行",
+      "2021年: 三人っ子政策を導入",
+      "地方政府を中心に保育・住宅・教育費支援を拡充"
+    ],
+    "en": [
+      "2016: One-child policy ended and replaced by a two-child policy",
+      "2021: Three-child policy introduced",
+      "Local governments expanded childcare, housing, and education support"
+    ]
+  },
+  "TWN": {
+    "ja": [
+      "育児手当と保育利用補助を継続的に拡大",
+      "公共保育サービスの供給を増強",
+      "若年世帯向け住宅支援を少子化対策と連動"
+    ],
+    "en": [
+      "Child allowances and childcare subsidies have been expanded",
+      "Public childcare capacity has been increased",
+      "Housing support for young families has been linked to fertility policy goals"
+    ]
+  },
+  "SGP": {
+    "ja": [
+      "Baby Bonus制度を段階的に拡充",
+      "育児休業・保育支援・住宅優遇を組み合わせた包括施策を継続",
+      "近年: 第一子・第二子への支援強化を実施"
+    ],
+    "en": [
+      "Baby Bonus scheme has been expanded in phases",
+      "Comprehensive package combining leave, childcare, and housing incentives has been sustained",
+      "Recent updates strengthened support for first and second births"
+    ]
+  },
+  "HKG": {
+    "ja": [
+      "公的保育サービスと家庭支援給付を拡充",
+      "働く親向けの保育費支援を強化",
+      "少子化対応として教育・住宅負担軽減策を検討"
+    ],
+    "en": [
+      "Public childcare and household support programs have expanded",
+      "Childcare cost support for working parents has been strengthened",
+      "Education and housing burden reduction measures are being used in low-fertility response"
+    ]
+  },
+  "AUS": {
+    "ja": [
+      "Family Tax Benefitと育児補助制度を継続",
+      "有給育児休業制度を拡張",
+      "保育費補助率の引き上げで就労・育児両立を支援"
+    ],
+    "en": [
+      "Family Tax Benefit and childcare subsidies have been maintained",
+      "Paid parental leave has been expanded",
+      "Higher childcare subsidy rates support work-family balance"
+    ]
+  },
+  "NZL": {
+    "ja": [
+      "家庭向け現金給付（Working for Families）を継続",
+      "幼児教育支援を拡充",
+      "育児休業と所得支援の連携を強化"
+    ],
+    "en": [
+      "Working for Families payments have continued",
+      "Early childhood education support has been expanded",
+      "Coordination between parental leave and income support has been strengthened"
+    ]
+  },
+  "SWE": {
+    "ja": [
+      "長期的に手厚い育児休業制度を維持",
+      "男女平等を重視した育休取得インセンティブを運用",
+      "公的保育の低負担モデルを継続"
+    ],
+    "en": [
+      "Generous parental leave system has been maintained long-term",
+      "Gender-equal leave incentives are actively used",
+      "Low-cost public childcare model continues to operate"
+    ]
+  },
+  "NOR": {
+    "ja": [
+      "所得補償型の育児休業と父親クオータ制を継続",
+      "公的保育の供給拡大を維持",
+      "家族給付と就労支援を組み合わせた政策を推進"
+    ],
+    "en": [
+      "Income-replacement parental leave and father quota have been sustained",
+      "Public childcare capacity expansion has continued",
+      "Family benefits are integrated with labor participation support"
+    ]
+  },
+  "HUN": {
+    "ja": [
+      "2019年: 多子世帯向け税優遇と住宅支援を拡充",
+      "若年夫婦向け融資優遇策を導入",
+      "家族政策中心の出生率回復戦略を継続"
+    ],
+    "en": [
+      "2019: Tax and housing incentives for larger families were expanded",
+      "Preferential loans for young couples were introduced",
+      "Family-policy-centered fertility recovery strategy has continued"
+    ]
+  },
+  "POL": {
+    "ja": [
+      "2016年: 児童手当プログラム（Family 500+）を開始",
+      "給付対象の拡張と所得支援を継続",
+      "保育サービス整備と家族向け現金給付を併用"
+    ],
+    "en": [
+      "2016: Family 500+ child benefit program launched",
+      "Benefit scope and income support have been expanded over time",
+      "Childcare development has been combined with direct cash support for families"
+    ]
+  }
+}

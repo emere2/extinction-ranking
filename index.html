@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>National Extinction Risk Ranking</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1 data-i18n="title">National Extinction Risk Ranking</h1>
+      <p data-i18n="subtitle">Based on UN World Population Prospects 2024</p>
+    </header>
+
+    <section class="controls" aria-label="Search and page controls">
+      <label for="country-search" data-i18n="search_label">Search countries</label>
+      <input id="country-search" type="search" placeholder="Search countries..." data-i18n-placeholder="search" />
+      <label for="rows-per-page" data-i18n="rows_per_page">Rows per page</label>
+      <select id="rows-per-page">
+        <option value="10">10</option>
+        <option value="20" selected>20</option>
+        <option value="50">50</option>
+      </select>
+      <label for="language-select" data-i18n="language">Language</label>
+      <select id="language-select" aria-label="Language selector">
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+        <option value="es">Español</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="ru">Русский</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </section>
+
+    <main>
+      <table aria-label="Country risk ranking table">
+        <thead>
+          <tr>
+            <th data-i18n="rank">Rank</th>
+            <th data-i18n="country">Country</th>
+            <th data-i18n="tfr">TFR</th>
+            <th data-i18n="population">Population (M)</th>
+            <th data-i18n="aged">Aged 65+ (%)</th>
+            <th data-i18n="pgr">Population Growth (%)</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-body"></tbody>
+      </table>
+    </main>
+
+    <footer class="pagination" aria-label="Pagination">
+      <button id="prev-page" type="button" data-i18n="prev">Prev</button>
+      <span id="page-info">Page 1 / 1</span>
+      <button id="next-page" type="button" data-i18n="next">Next</button>
+    </footer>
+  </div>
+  <aside id="detail-panel" class="detail-panel" aria-hidden="true">
+    <div class="detail-header">
+      <h2 id="detail-country-name">Country Detail</h2>
+      <button id="detail-close" type="button" aria-label="Close detail panel" data-i18n="close">Close</button>
+    </div>
+    <div class="detail-metrics">
+      <p><strong data-i18n="rank">Rank</strong>: <span id="detail-rank">-</span></p>
+      <p><strong data-i18n="tfr">TFR</strong>: <span id="detail-tfr">-</span></p>
+      <p><strong data-i18n="population">Population (M)</strong>: <span id="detail-pop">-</span></p>
+      <p><strong data-i18n="aged">Aged 65+ (%)</strong>: <span id="detail-aged">-</span></p>
+      <p><strong data-i18n="pgr">Growth Rate (%)</strong>: <span id="detail-pgr">-</span></p>
+      <p><strong data-i18n="detail_pop2050">Population 2050 (UN)</strong>: <span id="detail-pop2050">-</span></p>
+      <p><strong data-i18n="detail_pop2100">Population 2100 (UN)</strong>: <span id="detail-pop2100">-</span></p>
+    </div>
+    <p class="scenario-note" data-i18n="chart_source_note">
+      Population trajectory uses UN WPP 2024 median projections (2024, 2050, 2100), linearly interpolated by year.
+    </p>
+    <div class="chart-wrap">
+      <canvas id="population-chart" aria-label="Population trend chart"></canvas>
+    </div>
+    <div class="detail-section">
+      <h3 data-i18n="age_distribution_title">Age distribution (2024)</h3>
+      <p class="muted small-print" data-i18n="age_distribution_source">
+        Share of population by age group, from UN WPP 2024 (median variant), year 2024.
+      </p>
+      <div class="chart-wrap">
+        <canvas id="age-distribution-chart" aria-label="Age distribution chart"></canvas>
+      </div>
+    </div>
+    <div class="detail-section" id="measures-section">
+      <h3 data-i18n="detail_measures">Past Policy Interventions</h3>
+      <p class="muted small-print" data-i18n="detail_measures_note"></p>
+      <ul id="detail-measures-list" class="measures-list"></ul>
+      <p id="detail-measures-none" class="muted" data-i18n="detail_measures_none">No data available</p>
+    </div>
+  </aside>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

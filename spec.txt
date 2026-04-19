@@ -1,0 +1,179 @@
+国家滅亡リスクランキング — Cursor引き継ぎ仕様書
+作成日: 2026-04-15　　Claude → Cursor 移行用
+
+1. プロジェクト概要
+世界全237カ国を出生率・高齢化率・人口増減率から算出したスコアで「国家消滅リスク」順にランキングするWebサービス。ユーザーが国をクリックすると詳細パネルが開き、人口推移グラフ・滅亡予測年・過去の少子化対策を確認できる。
+
+2. 技術スタック
+ファイル構成（推奨）
+	•	index.html          — メインUI
+	•	data/countries.json — 237カ国データ（UN WPP 2024）
+	•	data/measures.json  — 各国の少子化対策履歴
+	•	js/app.js           — ランキング・検索・ページング
+	•	js/chart.js         — Chart.jsによる人口推移グラフ
+	•	js/i18n.js          — 多言語対応（10言語）
+	•	css/style.css       — サイバーパンク風ダークテーマ
+	•	locales/xx.json     — 言語別UIテキスト（10ファイル）
+
+外部ライブラリ（CDN）
+	•	Chart.js 4.x — 人口推移グラフ
+	•	i18next      — 多言語切り替え（オプション）
+
+3. データソース
+UN World Population Prospects 2024（WPP 2024）
+URL: https://population.un.org/wpp/
+ライセンス: CC BY 3.0 IGO（商用利用可、帰属表示必要）
+更新頻度: 年1回（手動CSVダウンロード → countries.jsonに変換）
+
+countries.json の構造（1カ国分）
+{
+  "name": { "ja":"韓国", "en":"South Korea", "zh":"韩国", "es":"Corea del Sur",
+             "hi":"दक्षिण कोरिया", "ar":"كوريا الجنوبية", "fr":"Corée du Sud",
+             "ru":"Южная Корея", "pt":"Coreia do Sul", "de":"Südkorea" },
+  "region": { "ja":"東アジア", "en":"East Asia" },
+  "tfr": 0.72,
+  "pop": 51.7,
+  "aged": 19.3,
+  "pgr": -0.15,
+  "pop2050": 43.2,
+  "pop2100": 24.0,
+  "score": 94
+}
+
+measures.json の構造（1カ国分）
+{
+  "KOR": {
+    "ja": [
+      "1996年: 出生抑制政策を撤廃",
+      "2006年: 「新しい人口政策」導入、育児支援予算を GDP比0.1% → 1.4%に拡大",
+      "2012年: 無償保育を全年齢に拡大",
+      "2016年: 出産·育児費用の現金給付を強化",
+      "2023年: 「저출산고령사회위원회」に年間280兆ウォン（約30兆円）を投入"
+    ],
+    "en": [
+      "1996: Abolished birth control policy",
+      "2006: 'New Population Policy', childcare budget expanded from 0.1% to 1.4% of GDP",
+      ...
+    ]
+  }
+}
+※ 情報がない国はキー自体を省略。UIでは「データなし」と表示。
+
+4. スコア計算式
+score = TFRスコア × 0.6 + 高齢化スコア × 0.2 + 人口増減スコア × 0.2
+
+要素
+計算式
+根拠
+TFRスコア (60%)
+max(0, (2.1 - tfr) / 2.1 × 100)
+TFR 2.1 = 人口維持の基準値（UN標準）
+高齢化スコア (20%)
+min(100, aged × 2.5)
+高齢化率が高いほど死亡数が加速
+人口増減スコア (20%)
+max(0, (-pgr + 1) × 30)
+実測の人口減少を反映（移民含む）
+
+5. バッジ基準値の根拠
+危機バッジ（TFR < 1.3）
+1.3は人口統計学で「超少子化（lowest-low fertility）」と定義される閾値。1998年にKohler・Billari・Ortegaらが提唱し、UN・EU・OECDが公式採用。この水準に達した国は移民なしでの人口維持が構造的に不可能であることが実証されている。
+
+警告バッジ（TFR 1.3〜1.5）
+1.5はUNが「低出生率国」として分類する上限の目安。このゾーンに入った国が政策介入なしに2.1へ回復した事例は過去にほぼない。
+
+6. 詳細パネル仕様
+国名クリックで右から（またはモーダルで）スライドイン表示。
+
+表示項目
+	•	① リスクスコア・順位
+	•	② 現在人口・TFR・高齢化率
+	•	③ 人口推移グラフ（Chart.js）— UN公式予測ライン + 現状維持シナリオライン の2本
+	•	④ UN公式予測値: 2050年・2100年人口
+	•	⑤ 現状維持シナリオの滅亡予測年（TFR固定・移民ゼロの仮定と明記）
+	•	⑥ 過去の少子化対策（折りたたみ式アコーディオン、TFR < 2.1の国のみ）
+
+滅亡予測年の計算ロジック
+// 現状維持シナリオ: TFR固定・移民ゼロ
+// 年間純減率 = (死亡率 - 出生率) を TFR から推定
+// 人口が1万人を下回る年を「滅亡予測年」とする
+
+function calcExtinction(pop, tfr, aged) {
+  const birthRate = tfr * 0.021;          // 粗出生率の近似
+  const deathRate = aged * 0.008 + 0.005; // 高齢化率から粗死亡率を推定
+  const annualRate = birthRate - deathRate;
+  if (annualRate >= 0) return null;       // 増加中は表示しない
+  const years = Math.log(0.00001 / 1) / Math.log(1 + annualRate);
+  return Math.round(new Date().getFullYear() + years);
+}
+※ UI上に「現在のTFRが続き移民がゼロの場合のシミュレーション」と必ず明記すること。
+
+7. UI・デザイン方針
+テーマ: サイバーパンク風ダーク
+
+背景色
+#0A0A0F（ほぼ黒）
+アクセントカラー
+#00FF88（グリーン）/ #FF4444（危機）/ #FFAA00（警告）
+フォント
+JetBrains Mono（数値）/ Noto Sans（多言語テキスト）
+ランク上位の演出
+点滅アニメーション or グロウエフェクト（軽量）
+グラフの背景
+透明 or #111118
+ボーダー
+1px solid rgba(0,255,136,0.2)
+
+8. 多言語対応
+対応言語（10言語）: 英・中・西・ヒンディー・アラビア・仏・露・葡・独・日
+実装方針: locales/xx.json に UIテキストを格納。国名・地域名は countries.json に各言語分を内包。
+
+// locales/en.json の例
+{
+  "title": "National Extinction Risk Ranking",
+  "subtitle": "Based on UN World Population Prospects 2024",
+  "search": "Search countries...",
+  "rank": "Rank",
+  "country": "Country",
+  "tfr": "Fertility Rate (TFR)",
+  "population": "Population",
+  "risk": "Extinction Risk",
+  "badge_critical": "CRITICAL",
+  "badge_warning": "WARNING",
+  "detail_score": "Risk Score",
+  "detail_pop2050": "Population 2050 (UN projection)",
+  "detail_pop2100": "Population 2100 (UN projection)",
+  "detail_extinction": "Extinction Year (current trend)",
+  "detail_measures": "Past Policy Interventions",
+  "detail_measures_none": "No data available",
+  "scenario_note": "Assumes current TFR continues with zero net migration.",
+  "source": "Source: UN World Population Prospects 2024 (CC BY 3.0 IGO)"
+}
+
+9. ホスティング
+	•	推奨: Vercel または GitHub Pages（どちらも無料）
+	•	静的ファイルのみのため、サーバー不要
+	•	独自ドメイン取得は任意（Vercelの場合 .vercel.app ドメインが無料で使える）
+	•	データ更新時: countries.json を差し替えてpushするだけ
+
+10. 実装優先順位
+	•	Step 1: countries.json を UN CSV から生成（237カ国、スコア計算済み）
+	•	Step 2: index.html + app.js でランキング表示（英語のみ）
+	•	Step 3: サイバーパンク UIデザイン適用
+	•	Step 4: 詳細パネル実装（グラフ・滅亡予測年）
+	•	Step 5: measures.json 作成（主要20カ国から着手）
+	•	Step 6: 多言語対応（10言語）
+	•	Step 7: Vercel デプロイ
+
+11. Cursorへの最初のプロンプト（コピペ用）
+この仕様書に従って国家滅亡リスクランキングWebサービスを構築してください。
+
+まず Step 1 として、以下を実行してください:
+1. UN WPP 2024 の出生率・人口・高齢化率・人口増減率データを元に、
+   237カ国分の countries.json を生成する
+2. スコア計算式: score = TFRスコア×0.6 + 高齢化スコア×0.2 + 人口増減スコア×0.2
+3. 各国名は10言語分（ja/en/zh/es/hi/ar/fr/ru/pt/de）のキーを持つオブジェクトにする
+
+ファイル構成は仕様書 Section 2 の通りにしてください。
+
+データソース: UN World Population Prospects 2024　|　ライセンス: CC BY 3.0 IGO
